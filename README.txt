@@ -1,5 +1,6 @@
 AI 375 - Computer Vision Assignment 2
 Small Object Detection Using YOLOv8: Baseline vs Fine-Tuned Model (VisDrone2019-DET)
+GitHub Repository: https://github.com/Who-Moiz/ai375-visdrone-yolov8
 ====================================================================================
 
 1. OBJECTIVE

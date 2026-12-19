@@ -1,83 +1,90 @@
-# AI 375 – Computer Vision Assignment 2: Small Object Detection Using YOLOv8 (Baseline vs Fine-Tuned)
+# AI 375 – Small Object Detection Using YOLOv8: Baseline vs Fine-Tuned Model
 
-## 1. Project Overview & Objective
-This project evaluates **YOLOv8n (Nano)** on the **VisDrone2019-DET** aerial small-object detection benchmark, comparing the original COCO-pretrained baseline model (`weights/yolov8n.pt`) against a model fine-tuned on VisDrone2019-DET (`weights/best.pt`).
+**Repository:** https://github.com/Who-Moiz/ai375-visdrone-yolov8  
+**Course:** AI 375 – Computer Vision (Assignment 2)  
+**Dataset:** VisDrone2019-DET  
 
 ---
 
-## 2. Dataset Information & Preprocessing
-- **Dataset:** VisDrone2019-DET (10 target classes: `0: pedestrian`, `1: people`, `2: bicycle`, `3: car`, `4: van`, `5: truck`, `6: tricycle`, `7: awning-tricycle`, `8: bus`, `9: motor`)
-- **Splits:**
-  - **Training:** `6,471` images (`343,204` valid YOLO boxes)
-  - **Validation:** `548` images (`38,759` valid YOLO boxes)
-  - **Test-dev:** `1,610` images (`75,102` valid YOLO boxes) — strictly excluded from training and model selection
-- **Annotation Conversion (`scripts/convert_visdrone.py`):**
-  - Converts original VisDrone pixel annotations (`<left>,<top>,<width>,<height>,<score>,<category>,<truncation>,<occlusion>`) into normalized YOLO format (`class_id x_center y_center width height`) inside separate `labels/` directories.
-  - Original `annotations/` files are preserved untouched.
-  - Categories `0` (ignored regions) and `11` (others) are skipped during YOLO conversion.
-- **Ignore-Region Handling (Common-6 Evaluation):**
-  - VisDrone annotations with `category == 0` or `score == 0` are treated as ignore regions (`2,445` regions on `test-dev`).
-  - Any prediction with **>= 50%** of its area covered by an ignore region is excluded prior to TP/FP matching (`5,792` baseline predictions excluded; `18,938` fine-tuned predictions excluded).
-- **Common-6 Mapping (Fair Baseline vs Fine-Tuned Comparison):**
+## 1. Project Overview
+This project evaluates **YOLOv8n (Nano)** on the **VisDrone2019-DET** aerial small-object detection benchmark. It compares the unmodified COCO-pretrained baseline model (`weights/yolov8n.pt`) against a model fine-tuned on VisDrone2019-DET (`weights/best.pt`) under identical test-set conditions.
+
+## 2. Objectives
+- Benchmark pretrained YOLOv8n on small, crowded, and occluded aerial objects without fine-tuning.
+- Fine-tune the same YOLOv8n architecture on VisDrone2019-DET (`train` + `val` only).
+- Compare baseline vs. fine-tuned performance fairly using a shared Common-6 category evaluator on all `1,610` `test-dev` images.
+- Report the fine-tuned model's complete 10-class VisDrone evaluation separately.
+- Analyze qualitative detection improvements, confidence scores, training dynamics, and domain-shift limitations.
+
+## 3. Dataset Information
+The full VisDrone2019-DET dataset is **not** stored in this repository. Download it from the official VisDrone repository or Kaggle:
+- Official source: https://github.com/VisDrone/VisDrone-Dataset
+- Kaggle mirror: https://www.kaggle.com/datasets/banuprasadb/visdrone-dataset/data
+
+| Split | Images | Valid YOLO Boxes | Role |
+|---|---:|---:|---|
+| `train` | `6,471` | `343,204` | Model fine-tuning |
+| `val` | `548` | `38,759` | Validation monitoring & checkpoint selection |
+| `test-dev` | `1,610` | `75,102` | Final evaluation only (never used for training) |
+| **Total** | **`8,629`** | **`457,065`** | — |
+
+Target classes (0–9): `0: pedestrian`, `1: people`, `2: bicycle`, `3: car`, `4: van`, `5: truck`, `6: tricycle`, `7: awning-tricycle`, `8: bus`, `9: motor`.
+
+## 4. Dataset Preprocessing
+- `scripts/extract_visdrone.py` safely extracts the three ZIP archives into `datasets/VisDrone/{train,val,test-dev}/{images,annotations}` with path-traversal protection and nested prefix normalization.
+- `scripts/convert_visdrone.py` converts raw pixel annotations (`<left>,<top>,<width>,<height>,<score>,<category>,<truncation>,<occlusion>`) into normalized YOLO format inside separate `labels/` folders while preserving original `annotations/` untouched.
+- Categories `0` (ignored regions) and `11` (others) are skipped during YOLO label generation.
+- `scripts/dataset_check.py` verifies image/label counts, coordinate bounds, class IDs, and `0` filename overlap across splits.
+- `configs/VisDrone.yaml` defines the dataset layout (regenerate absolute paths on any machine using `scripts/generate_visdrone_yaml.py`).
+
+## 5. YOLOv8 Baseline Model
+- **Weights:** `weights/yolov8n.pt` (`6.25 MiB`, `23` layers, `3,157,200` parameters, `80` COCO classes).
+- Evaluated directly on `test-dev` (`1,610` images) with no fine-tuning.
+
+## 6. Fine-Tuning Configuration
+Fine-tuned from `weights/yolov8n.pt` (`weights/best.pt`: `6.19 MiB`, `23` layers, `3,140,190` parameters, `10` VisDrone classes). Full reconstructed parameters are saved in `results/training/training_args_reconstructed.yaml` *(reconstructed from the verified 60-epoch training log, not the original Kaggle `args.yaml`)*.
+
+| Parameter | Value |
+|---|---|
+| Model | YOLOv8n (`yolov8n.pt`) |
+| Epochs | `60` (best epoch by `mAP50-95`: `59`) |
+| Batch size | `8` |
+| Image size | `640` |
+| Optimizer | `AdamW` |
+| Learning rate (`lr0`) | `0.001` |
+| Early stopping patience | `15` |
+| Random seed | `42` |
+| Max detections | `1000` |
+| Total training time | `5,039.31 s` (~84 min on Tesla T4) |
+
+## 7. Training Environment
+- **Kaggle Training Environment:** `Tesla T4` GPU, Python `3.13.16`, PyTorch `2.11.0+cu130` (CUDA enabled), Ultralytics `8.4.249`.
+- **Local Laptop Environment (Inspection, Baseline Eval & Webcam Demo):** Windows 11 Pro (64-bit), `Intel(R) Core(TM) i7-10610U CPU @ 1.80GHz`, `16 GB` RAM, Intel UHD Graphics (CPU-only), Python `3.10.11`, PyTorch `2.11.0+cpu`, Ultralytics `8.4.46`, OpenCV `5.1.0`, NumPy `2.2.6`, Pandas `2.3.3`, Matplotlib `3.10.8`.
+
+## 8. Evaluation Methodology
+- **Common-6 Evaluator (`scripts/evaluate_common6.py`):** Maps incompatible COCO (80-class) and VisDrone (10-class) outputs onto 6 shared semantic categories on the exact same `1,610` `test-dev` images (`imgsz=640`, `iou=0.70`, `max_det=1000`, `conf_pr=0.25`, `conf_map=0.001`):
   - `0 Person` ← VisDrone `pedestrian` (1) + `people` (2) | COCO `person`
   - `1 Bicycle` ← VisDrone `bicycle` (3) | COCO `bicycle`
   - `2 Car` ← VisDrone `car` (4) | COCO `car`
   - `3 Truck` ← VisDrone `truck` (6) | COCO `truck`
   - `4 Bus` ← VisDrone `bus` (9) | COCO `bus`
   - `5 Motorcycle` ← VisDrone `motor` (10) | COCO `motorcycle`
-  - Excluded from Common-6 ground truth: `van`, `tricycle`, `awning-tricycle`.
+  - Excluded from Common-6 GT: `van`, `tricycle`, `awning-tricycle`.
+- **Ignore-Region Policy:** Annotations with `category == 0` or `score == 0` (`2,445` regions on `test-dev`) are treated as ignore regions. Predictions with `>= 50%` area overlap are excluded before matching (`5,792` baseline; `18,938` fine-tuned).
+- **Unit Audit Tests:** `tests/test_evaluator_audit.py` verifies matching, duplicates, IoU thresholds, ignore-region filtering, and micro/macro aggregation.
 
----
+## 9. Experimental Results
 
-## 3. Models & Training Configuration
-
-- **Baseline Model:** Pretrained COCO `yolov8n.pt` (80 classes, unmodified).
-- **Fine-Tuned Model:** `yolov8n.pt` fine-tuned on VisDrone2019-DET (`weights/best.pt`).
-
-| Parameter | Value |
-|---|---|
-| Model | YOLOv8n |
-| Epochs | 60 |
-| Batch size | 8 |
-| Image size | 640 |
-| Optimizer | AdamW |
-| Learning rate (`lr0`) | 0.001 |
-| Patience | 15 |
-| Random seed | 42 |
-| Training images | 6,471 |
-| Validation images | 548 |
-| Test-dev images | 1,610 |
-| Training GPU | Tesla T4 |
-
-### Environments
-- **Training Environment (Kaggle GPU):**
-  - Python `3.13.16`
-  - PyTorch `2.11.0+cu130` (CUDA enabled)
-  - Ultralytics `8.4.249`
-  - GPU: `Tesla T4`
-- **Local Laptop Environment (CPU Inspection, Baseline Evaluation & Webcam Demo):**
-  - OS: Windows 11 Pro (64-bit)
-  - CPU: `Intel(R) Core(TM) i7-10610U CPU @ 1.80GHz` (4 cores / 4 logical processors)
-  - RAM: 16 GB
-  - GPU: Intel UHD Graphics (no NVIDIA CUDA GPU)
-  - Python `3.10.11`, PyTorch `2.11.0+cpu`, Ultralytics `8.4.46`, OpenCV `5.1.0`, NumPy `2.2.6`, Pandas `2.3.3`, Matplotlib `3.10.8`
-
----
-
-## 4. Actual Experimental Results (`test-dev`, 1,610 images)
-
-### A. Common-6 Baseline vs Fine-Tuned Comparison
-Both models were evaluated on the exact same `1,610` VisDrone `test-dev` images using `scripts/evaluate_common6.py` (`imgsz=640`, `iou=0.70`, `max_det=1000`, `conf_pr=0.25`, `conf_map=0.001`).
-
-| Metric | Baseline (`yolov8n.pt`) | Fine-tuned (`best.pt`) |
+### A. Common-6 Baseline vs Fine-Tuned (`1,610` `test-dev` images)
+| Metric | Baseline (`yolov8n.pt`) | Fine-Tuned (`best.pt`) |
 |---|---:|---:|
-| Precision (`conf=0.25`) | `0.6571` | `0.6365` |
-| Recall (`conf=0.25`) | `0.0693` | `0.3871` |
-| mAP50 | `0.0531` | `0.3100` |
-| mAP50-95 | `0.0277` | `0.1759` |
+| Precision (`conf=0.25`, micro) | `0.6571` | `0.6365` |
+| Recall (`conf=0.25`, micro) | `0.0693` | `0.3871` |
+| mAP@0.5 (macro) | `0.0531` | `0.3100` |
+| mAP@0.5:0.95 (macro) | `0.0277` | `0.1759` |
 
-#### Per-Class Common-6 mAP50
-| Class | Baseline | Fine-tuned |
+### B. Per-Class Common-6 mAP@0.5
+| Class | Baseline | Fine-Tuned |
 |---|---:|---:|
 | Person | `0.0746` | `0.2035` |
 | Bicycle | `0.0009` | `0.0370` |
@@ -86,95 +93,113 @@ Both models were evaluated on the exact same `1,610` VisDrone `test-dev` images 
 | Bus | `0.0172` | `0.4554` |
 | Motorcycle | `0.0067` | `0.2155` |
 
-### B. Fine-Tuned Model Full 10-Class Evaluation (`test-dev`)
-*(Distinct from the custom Common-6 evaluation above; includes `van`, `tricycle`, and `awning-tricycle`. Recorded in `results/finetuned_evaluation/test_dev_10class/metrics_summary.json`.)*
-
-- **Images / Instances:** `1,610` images / `75,102` instances
+### C. Full 10-Class Fine-Tuned Evaluation (`test-dev`, `75,102` instances)
+Stored in `results/finetuned_evaluation/test_dev_10class/metrics_summary.json` *(distinct from Common-6)*:
 - **Precision:** `0.39066`
 - **Recall:** `0.29340`
-- **Ultralytics mAP50:** `0.26587` *(note: separate `faster-coco-eval` reported AP50: `0.264`)*
-- **mAP50-95:** `0.14729`
+- **Ultralytics mAP@0.5:** `0.26587` *(separate `faster-coco-eval` reported AP50: `0.264`)*
+- **mAP@0.5:0.95:** `0.14729`
 
-### C. Inference Speed Notes (Different Hardware)
+### D. Inference Speed (Different Hardware — Not Directly Comparable)
 - **Baseline (Laptop CPU `i7-10610U`):** End-to-end `70.83 ± 12.26 ms` (`14.12 FPS`).
 - **Fine-tuned Common-6 (Kaggle `Tesla T4`):** End-to-end `13.14 ± 8.56 ms` (`76.08 FPS`).
 - **Fine-tuned 10-class (Kaggle `Tesla T4`):** Preprocess `0.53 ms`, Inference `4.20 ms`, Postprocess `1.49 ms`.
-- **Important:** Do **not** treat these as a direct hardware-normalized speed improvement because baseline speed was measured on a laptop CPU while fine-tuned evaluation speed was measured on a Tesla T4 GPU.
 
----
+## 10. Baseline vs Fine-Tuned Comparison
+Fine-tuning dramatically improves small-object recall (`0.0693` → `0.3871`), `mAP@0.5` (`0.0531` → `0.3100`), and `mAP@0.5:0.95` (`0.0277` → `0.1759`) across every Common-6 class, with the largest gains on `Car` (`+0.4702`), `Bus` (`+0.4382`), and `Truck` (`+0.2589`). Slight micro-precision decrease (`0.6571` → `0.6365`) reflects expected trade-offs when detecting far more crowded/tiny objects. See `results/baseline_vs_finetuned_comparison.png`.
 
-## 5. Repository Structure
+## 11. Detection Visualizations
+- `comparisons/comparison_{1..5}_*.png` & `comparison_index.csv`: Five matched `test-dev` images showing Baseline, Fine-Tuned, and Ground Truth side by side.
+- `comparisons/confidence_comparison_5images.csv` & `.png`: Actual confidence-score comparisons across those five matched images.
+- `results/finetuned_evaluation/test_dev_10class/`: Confusion matrices, P/R/PR/F1 curves (SVG), and validation batch previews.
 
+## 12. Training Curves
+Generated directly from the real 60-epoch training log (`results/training/training_results.csv`):
+- `results/training/training_curves.png` (box, classification, and DFL train/val losses + validation precision, recall, `mAP@0.5`, and `mAP@0.5:0.95`).
+
+## 13. Repository Structure
 ```text
 ai375-visdrone-yolov8/
-├── configs/           # VisDrone.yaml dataset configuration
-├── scripts/           # Conversion, validation, training, evaluation, plotting & webcam demo scripts
-├── tests/             # Unit tests for Common-6 evaluator (test_evaluator_audit.py)
-├── weights/           # yolov8n.pt (baseline), best.pt (fine-tuned), last.pt
+├── configs/                # VisDrone.yaml dataset config
+├── datasets/README.md      # Dataset placement guide (full dataset excluded)
+├── scripts/                # Conversion, validation, training, eval, plotting & webcam scripts
+├── tests/                  # Evaluator unit audit tests
+├── weights/                # yolov8n.pt, best.pt, last.pt
 ├── results/
-│   ├── baseline/      # Baseline Common-6 evaluation outputs & visualizations
-│   ├── benchmarks/    # Pretrained CPU inference benchmark
-│   ├── training/      # Real 60-epoch training_results.csv & regenerated training_curves.png
-│   └── finetuned_evaluation/  # 10-class curves/confusion matrix & Common-6 evaluation outputs
-├── comparisons/       # 5 matched Baseline vs Fine-Tuned vs Ground-Truth images + index CSV
-├── demo/              # Supplementary test-image video (VisDrone_20s_Demo.mp4) & live webcam recording
-├── reports/           # Final Word (.docx) and PDF (.pdf) reports
-├── notebooks/         # Executed Kaggle training/evaluation notebook
+│   ├── baseline/           # Baseline Common-6 metrics & visualizations
+│   ├── benchmarks/         # Pretrained CPU inference benchmark
+│   ├── dataset_preview/    # 5 GT previews & class distribution chart
+│   ├── training/           # training_results.csv, training_args_reconstructed.yaml, training_curves.png
+│   ├── finetuned_evaluation/  # 10-class metrics/SVGs & Common-6 results
+│   ├── baseline_vs_finetuned_comparison.png
+│   └── dataset_preparation_report.md
+├── comparisons/            # 5 matched comparison PNGs, index CSV & confidence comparison
+├── demo/                   # Supplementary test-image demo (VisDrone_20s_Demo.mp4)
+├── reports/                # Final 6-page Word (.docx) & PDF (.pdf) reports
+├── notebooks/              # Source/reference Kaggle notebook (no retained outputs)
 ├── requirements.txt
 ├── README.md
 ├── README.txt
 └── .gitignore
 ```
 
----
-
-## 6. Installation & Usage
-
-### Install Dependencies
+## 14. Installation
 ```powershell
 python -m venv .venv
 .\.venv\Scripts\Activate.ps1
-# For CPU-only laptop:
+# CPU-only laptop:
 pip install torch torchvision --index-url https://download.pytorch.org/whl/cpu
-# Or for CUDA GPU:
+# Or CUDA GPU workstation:
 # pip install torch torchvision --index-url https://download.pytorch.org/whl/cu124
 pip install -r requirements.txt
 ```
 
-### Run Common-6 Evaluation
+## 15. Usage Instructions
 ```powershell
-# Baseline COCO model:
-python scripts/evaluate_common6.py --model-type coco --weights weights/yolov8n.pt --output-dir results/baseline
-# Fine-tuned VisDrone model:
-python scripts/evaluate_common6.py --model-type visdrone --weights weights/best.pt --output-dir results/finetuned_evaluation/test_dev_common6
-```
+# Update configs/VisDrone.yaml path for your machine
+python scripts/generate_visdrone_yaml.py --dataset-root path/to/datasets/VisDrone
 
-### Run Inference on an Image
-```powershell
+# Validate dataset
+python scripts/dataset_check.py
+
+# Single-image inference with best.pt
 python -c "from ultralytics import YOLO; YOLO('weights/best.pt').predict('path/to/image.jpg', imgsz=640, save=True)"
 ```
 
-### Run Live Webcam Demo (`weights/best.pt`, CPU)
+## 16. Reproducing Results
 ```powershell
-python scripts/webcam_demo.py
-```
-- A live preview opens first so you can position objects in front of the camera.
-- Press **`r`** to record an 18-second continuous clip to `demo/VisDrone_Live_Demo.mp4`.
-- Press **`q`** to quit.
+# 1. Convert raw VisDrone annotations to YOLO format
+python scripts/convert_visdrone.py
 
-### Regenerate Training Curves from `training_results.csv`
-```powershell
+# 2. Run evaluator unit tests
+python tests/test_evaluator_audit.py
+
+# 3. Evaluate baseline and fine-tuned models on test-dev (Common-6)
+python scripts/evaluate_common6.py --model-type coco --weights weights/yolov8n.pt --output-dir results/baseline
+python scripts/evaluate_common6.py --model-type visdrone --weights weights/best.pt --output-dir results/finetuned_evaluation/test_dev_common6
+
+# 4. Regenerate training curves & comparison charts
 python scripts/plot_training_curves.py
+python scripts/generate_comparison_charts.py
 ```
 
----
+## 17. Demo Instructions
+- **Supplementary test-image demo (included):** `demo/VisDrone_20s_Demo.mp4` (`63.30 MiB`, 1280×720, 15 FPS, 300 frames, 20.00 s) is a **supplementary test-image inference demonstration** — it is **NOT** a live webcam recording.
+- **Genuine live webcam demo (PENDING):** Run on a laptop with a webcam:
+  ```powershell
+  python scripts/webcam_demo.py
+  ```
+  Press **`r`** to record an 18-second continuous clip with bounding boxes, class labels, confidence scores, and live FPS overlay to `demo/VisDrone_Live_Demo.mp4` (or **`q`** to quit).
 
-## 7. Limitations & Reproducibility Notes
-1. **Domain Shift (Webcam vs Aerial):** `best.pt` was trained exclusively on overhead/aerial VisDrone drone footage. Ordinary ground-level webcam scenes may produce weak or missed detections.
-2. **Custom Common-6 vs Official 10-Class:** Common-6 excludes `van`, `tricycle`, and `awning-tricycle` from ground truth, so predictions on those objects (e.g., `van` predicted as `car`/`truck`) count as false positives in Common-6.
-3. **Evaluator Implementation:** `pycocotools`/`faster-coco-eval` were unavailable during local evaluation, so `scripts/evaluate_common6.py` uses Ultralytics `ap_per_class` (101-point COCO-style interpolation over IoU `0.50:0.05:0.95`) with greedy per-class matching and explicit `>= 50%` ignore-region IoA filtering. In the full 10-class Kaggle evaluation, Ultralytics `mAP50` (`0.26587`) and separate `faster-coco-eval` `AP50` (`0.264`) are both documented in `metrics_summary.json`.
-4. **Reconstructed Training Config:** Because Kaggle's original `args.yaml` was not included in the downloaded archive, `results/training/training_args_reconstructed.yaml` documents the verified training hyperparameters reconstructed from `results/training/training_results.csv` and the run configuration. It is explicitly labeled as reconstructed, not the original file.
-5. **Notebook Source Reference:** `notebooks/YOLOv8_VisDrone_Complete_Kaggle_Notebook.ipynb` contains `14` code cells with `0` retained execution outputs and is included as **source/reference code**. All retained experimental evidence (metrics JSON/CSV, 60-epoch training CSV, real training/validation loss curves, 10-class SVGs/confusion matrices, 5 matched comparison images, confidence comparison CSV/chart, and final reports) is preserved in `results/`, `comparisons/`, and `reports/`.
-6. **Hardware Speed Comparison:** Baseline and fine-tuned speeds were recorded on different hardware (laptop CPU vs Tesla T4 GPU) and must not be compared as a direct speed improvement.
-7. **Demonstration Videos:** `demo/VisDrone_20s_Demo.mp4` (`63.30 MiB`, 1280×720, 15 FPS, 20 s) is a **supplementary test-image inference demonstration** (not a live webcam recording). The genuine live webcam recording (`demo/VisDrone_Live_Demo.mp4`) is **PENDING** and can be recorded locally via `python scripts/webcam_demo.py`.
-8. **Reproducibility:** Fixed random seed `42` was used during training. Minor nondeterminism may still arise across different CUDA/PyTorch/Ultralytics minor versions (e.g., 1–2 box count variance on CPU vs Tesla T4 on the 5 matched images).
+## 18. Limitations
+1. **Aerial-to-Webcam Domain Shift:** `best.pt` was trained exclusively on overhead VisDrone drone imagery; ground-level webcam footage may yield weak or missed detections.
+2. **Common-6 vs Official 10-Class:** Common-6 excludes `van`, `tricycle`, and `awning-tricycle` from ground truth, counting predictions on those objects as false positives.
+3. **Evaluator Implementation:** Local Common-6 evaluation uses Ultralytics `ap_per_class` (101-point interpolation) with explicit `>= 50%` ignore-region IoA filtering because `pycocotools`/`faster-coco-eval` were not installed locally.
+4. **Notebook & Reconstructed Config:** `notebooks/YOLOv8_VisDrone_Complete_Kaggle_Notebook.ipynb` is **source/reference code** with `0` retained execution outputs; actual saved outputs live in `results/`, `comparisons/`, and `reports/`. `results/training/training_args_reconstructed.yaml` is reconstructed from verified logs (not the original Kaggle `args.yaml`).
+5. **Cross-Hardware Speed Comparison:** Baseline speed (laptop CPU) and fine-tuned speed (Tesla T4 GPU) must not be compared as a direct model speedup.
+6. **Live Webcam Recording:** `demo/VisDrone_Live_Demo.mp4` is still **pending**.
+
+## 19. References
+1. P. Zhu et al., *"Detection and Tracking Meet Drones Challenge,"* IEEE TPAMI, 2021. DOI: `10.1109/TPAMI.2021.3119563`.
+2. Ultralytics YOLOv8 Documentation: https://docs.ultralytics.com/models/yolov8
+3. VisDrone Dataset: https://github.com/VisDrone/VisDrone-Dataset
