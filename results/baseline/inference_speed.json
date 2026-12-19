@@ -1,0 +1,14 @@
+{
+  "device": "cpu",
+  "warmup_iterations": 5,
+  "timed_images": 1610,
+  "model_init_time_s": 0.0759,
+  "preprocess_ms_mean": 2.39,
+  "inference_ms_mean": 66.11,
+  "inference_ms_std": 10.86,
+  "postprocess_ms_mean": 1.82,
+  "e2e_ms_mean": 70.83,
+  "e2e_ms_std": 12.26,
+  "inference_fps": 15.13,
+  "e2e_fps": 14.12
+}

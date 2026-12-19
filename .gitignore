@@ -1,0 +1,37 @@
+# Datasets (never upload full VisDrone dataset)
+datasets/VisDrone/
+
+# Python virtual environments & caches
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.ipynb_checkpoints/
+
+# Local archive & obsolete development files
+_local_archive/
+preflight_report.md
+GPU_TRAINING_INSTRUCTIONS.md
+yolov8_visdrone_manifest.txt
+
+# Archives & temporary backups
+*.zip
+*.bak
+*.tmp
+*.log
+
+# Large raw prediction dumps
+results/baseline/predictions.json
+results/*/predictions.json
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Credentials / secrets
+.env
+*.pem
+*.key
+secrets.*

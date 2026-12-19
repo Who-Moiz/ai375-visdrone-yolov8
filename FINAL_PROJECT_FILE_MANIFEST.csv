@@ -1,0 +1,88 @@
+path,category,purpose,size_bytes,size_mb,verification_status
+.gitignore,A-REQUIRED,Project documentation / environment / git config,560,0.0005,PASS
+comparisons/comparison_1_9999938_00000_d_0000207.png,A-REQUIRED,Matched comparison visualization or confidence evidence,1498027,1.4286,PASS
+comparisons/comparison_2_9999938_00000_d_0000208.png,A-REQUIRED,Matched comparison visualization or confidence evidence,1471343,1.4032,PASS
+comparisons/comparison_3_9999938_00000_d_0000210.png,A-REQUIRED,Matched comparison visualization or confidence evidence,1418386,1.3527,PASS
+comparisons/comparison_4_9999938_00000_d_0000217.png,A-REQUIRED,Matched comparison visualization or confidence evidence,1379877,1.316,PASS
+comparisons/comparison_5_9999938_00000_d_0000213.png,A-REQUIRED,Matched comparison visualization or confidence evidence,1397895,1.3331,PASS
+comparisons/comparison_index.csv,A-REQUIRED,Matched comparison visualization or confidence evidence,474,0.0005,PASS
+comparisons/confidence_comparison_5images.csv,A-REQUIRED,Matched comparison visualization or confidence evidence,437,0.0004,PASS
+comparisons/confidence_comparison_5images.png,A-REQUIRED,Matched comparison visualization or confidence evidence,61188,0.0584,PASS
+configs/VisDrone.yaml,A-REQUIRED,Dataset YAML configuration,418,0.0004,PASS
+datasets/README.md,B-USEFUL,Reproducibility / audit documentation,821,0.0008,PASS
+demo/VisDrone_20s_Demo.mp4,B-USEFUL,Supplementary 20s test-image inference demo (authorized),66377224,63.3023,PASS
+FINAL_PROJECT_AUDIT.md,B-USEFUL,Reproducibility / audit documentation,7214,0.0069,PASS
+FINAL_PROJECT_FILE_MANIFEST.csv,B-USEFUL,Reproducibility / audit documentation,9930,0.0095,PASS
+notebooks/YOLOv8_VisDrone_Complete_Kaggle_Notebook.ipynb,A-REQUIRED,Source/reference Kaggle notebook (0 retained outputs),47244,0.0451,PASS
+PROJECT_AUDIT_INVENTORY.md,B-USEFUL,Reproducibility / audit documentation,3845,0.0037,PASS
+README.md,A-REQUIRED,Project documentation / environment / git config,10287,0.0098,PASS
+README.txt,A-REQUIRED,Project documentation / environment / git config,4662,0.0044,PASS
+reports/AI375_VisDrone_YOLOv8_Final_Report_Updated.docx,A-REQUIRED,Final technical report (DOCX/PDF),6834606,6.518,PASS
+reports/AI375_VisDrone_YOLOv8_Final_Report_Updated.pdf,A-REQUIRED,Final technical report (DOCX/PDF),1792719,1.7097,PASS
+requirements.txt,A-REQUIRED,Project documentation / environment / git config,519,0.0005,PASS
+results/baseline/baseline_report.md,A-REQUIRED,Actual evaluation or training artifact,2202,0.0021,PASS
+results/baseline/inference_speed.json,A-REQUIRED,Actual evaluation or training artifact,328,0.0003,PASS
+results/baseline/metrics.csv,A-REQUIRED,Actual evaluation or training artifact,146,0.0001,PASS
+results/baseline/metrics.json,A-REQUIRED,Actual evaluation or training artifact,2354,0.0022,PASS
+results/baseline/per_class_metrics.csv,A-REQUIRED,Actual evaluation or training artifact,416,0.0004,PASS
+results/baseline/per_image_metrics.csv,A-REQUIRED,Actual evaluation or training artifact,88639,0.0845,PASS
+results/baseline/visualizations/vis_1_9999938_00000_d_0000207.png,A-REQUIRED,Actual evaluation or training artifact,1631066,1.5555,PASS
+results/baseline/visualizations/vis_2_0000078_03171_d_0000009.png,A-REQUIRED,Actual evaluation or training artifact,1204992,1.1492,PASS
+results/baseline/visualizations/vis_3_9999938_00000_d_0000247.png,A-REQUIRED,Actual evaluation or training artifact,1297785,1.2377,PASS
+results/baseline/visualizations/vis_4_9999938_00000_d_0000285.png,A-REQUIRED,Actual evaluation or training artifact,1350217,1.2877,PASS
+results/baseline/visualizations/vis_5_9999952_00000_d_0000240.png,A-REQUIRED,Actual evaluation or training artifact,626286,0.5973,PASS
+results/baseline_vs_finetuned_comparison.png,A-REQUIRED,Baseline vs fine-tuned Common-6 comparison chart,90451,0.0863,PASS
+results/benchmarks/yolov8n_cpu_benchmark.md,B-USEFUL,Benchmark or dataset preparation evidence,1621,0.0015,PASS
+results/benchmarks/yolov8n_cpu_detection.jpg,B-USEFUL,Benchmark or dataset preparation evidence,362873,0.3461,PASS
+results/dataset_preparation_report.md,B-USEFUL,Benchmark or dataset preparation evidence,5966,0.0057,PASS
+results/dataset_preview/class_distribution.png,B-USEFUL,Benchmark or dataset preparation evidence,72772,0.0694,PASS
+results/dataset_preview/sample_1_0000002_00005_d_0000014.png,B-USEFUL,Benchmark or dataset preparation evidence,1139061,1.0863,PASS
+results/dataset_preview/sample_2_0000084_01959_d_0000006.png,B-USEFUL,Benchmark or dataset preparation evidence,1049014,1.0004,PASS
+results/dataset_preview/sample_3_0000143_00281_d_0000049.png,B-USEFUL,Benchmark or dataset preparation evidence,1113354,1.0618,PASS
+results/dataset_preview/sample_4_0000180_00213_d_0000020.png,B-USEFUL,Benchmark or dataset preparation evidence,1086003,1.0357,PASS
+results/dataset_preview/sample_5_0000221_00001_d_0000001.png,B-USEFUL,Benchmark or dataset preparation evidence,1153710,1.1003,PASS
+results/finetuned_evaluation/test_dev_10class/BoxF1_curve.svg,A-REQUIRED,Actual evaluation or training artifact,58627,0.0559,PASS
+results/finetuned_evaluation/test_dev_10class/BoxP_curve.svg,A-REQUIRED,Actual evaluation or training artifact,69086,0.0659,PASS
+results/finetuned_evaluation/test_dev_10class/BoxPR_curve.svg,A-REQUIRED,Actual evaluation or training artifact,57178,0.0545,PASS
+results/finetuned_evaluation/test_dev_10class/BoxR_curve.svg,A-REQUIRED,Actual evaluation or training artifact,51803,0.0494,PASS
+results/finetuned_evaluation/test_dev_10class/confusion_matrix.svg,A-REQUIRED,Actual evaluation or training artifact,28512,0.0272,PASS
+results/finetuned_evaluation/test_dev_10class/confusion_matrix_normalized.svg,A-REQUIRED,Actual evaluation or training artifact,24173,0.0231,PASS
+results/finetuned_evaluation/test_dev_10class/metrics_summary.json,A-REQUIRED,Actual evaluation or training artifact,971,0.0009,PASS
+results/finetuned_evaluation/test_dev_10class/val_batch0_labels.jpg,A-REQUIRED,Actual evaluation or training artifact,391036,0.3729,PASS
+results/finetuned_evaluation/test_dev_10class/val_batch0_pred.jpg,A-REQUIRED,Actual evaluation or training artifact,394392,0.3761,PASS
+results/finetuned_evaluation/test_dev_10class/val_batch1_labels.jpg,A-REQUIRED,Actual evaluation or training artifact,358023,0.3414,PASS
+results/finetuned_evaluation/test_dev_10class/val_batch1_pred.jpg,A-REQUIRED,Actual evaluation or training artifact,371492,0.3543,PASS
+results/finetuned_evaluation/test_dev_10class/val_batch2_labels.jpg,A-REQUIRED,Actual evaluation or training artifact,343017,0.3271,PASS
+results/finetuned_evaluation/test_dev_10class/val_batch2_pred.jpg,A-REQUIRED,Actual evaluation or training artifact,367618,0.3506,PASS
+results/finetuned_evaluation/test_dev_common6/eval_report.md,A-REQUIRED,Actual evaluation or training artifact,2237,0.0021,PASS
+results/finetuned_evaluation/test_dev_common6/inference_speed.json,A-REQUIRED,Actual evaluation or training artifact,311,0.0003,PASS
+results/finetuned_evaluation/test_dev_common6/metrics.csv,A-REQUIRED,Actual evaluation or training artifact,148,0.0001,PASS
+results/finetuned_evaluation/test_dev_common6/metrics.json,A-REQUIRED,Actual evaluation or training artifact,888,0.0008,PASS
+results/finetuned_evaluation/test_dev_common6/per_class_metrics.csv,A-REQUIRED,Actual evaluation or training artifact,434,0.0004,PASS
+results/finetuned_evaluation/test_dev_common6/per_image_metrics.csv,A-REQUIRED,Actual evaluation or training artifact,91432,0.0872,PASS
+results/finetuned_evaluation/test_dev_common6/visualizations/vis_1_9999938_00000_d_0000207.png,A-REQUIRED,Actual evaluation or training artifact,1757657,1.6762,PASS
+results/finetuned_evaluation/test_dev_common6/visualizations/vis_2_0000078_03171_d_0000009.png,A-REQUIRED,Actual evaluation or training artifact,1285176,1.2256,PASS
+results/finetuned_evaluation/test_dev_common6/visualizations/vis_3_9999938_00000_d_0000247.png,A-REQUIRED,Actual evaluation or training artifact,1359128,1.2962,PASS
+results/finetuned_evaluation/test_dev_common6/visualizations/vis_4_9999938_00000_d_0000285.png,A-REQUIRED,Actual evaluation or training artifact,1434908,1.3684,PASS
+results/finetuned_evaluation/test_dev_common6/visualizations/vis_5_9999952_00000_d_0000240.png,A-REQUIRED,Actual evaluation or training artifact,628760,0.5996,PASS
+results/training/training_args_reconstructed.yaml,A-REQUIRED,Actual evaluation or training artifact,819,0.0008,PASS
+results/training/training_curves.png,A-REQUIRED,Actual evaluation or training artifact,232308,0.2215,PASS
+results/training/training_results.csv,A-REQUIRED,Actual evaluation or training artifact,7256,0.0069,PASS
+scripts/benchmark_yolov8n.py,A-REQUIRED,Executable project source code,6474,0.0062,PASS
+scripts/convert_visdrone.py,A-REQUIRED,Executable project source code,7471,0.0071,PASS
+scripts/dataset_check.py,A-REQUIRED,Executable project source code,5371,0.0051,PASS
+scripts/evaluate_common6.py,A-REQUIRED,Executable project source code,28472,0.0272,PASS
+scripts/evaluate_finetuned.py,A-REQUIRED,Executable project source code,3606,0.0034,PASS
+scripts/extract_visdrone.py,A-REQUIRED,Executable project source code,2802,0.0027,PASS
+scripts/generate_comparison_charts.py,A-REQUIRED,Executable project source code,7086,0.0068,PASS
+scripts/generate_visdrone_yaml.py,A-REQUIRED,Executable project source code,1980,0.0019,PASS
+scripts/gpu_check.py,A-REQUIRED,Executable project source code,3912,0.0037,PASS
+scripts/plot_training_curves.py,A-REQUIRED,Executable project source code,2399,0.0023,PASS
+scripts/preflight_check.py,A-REQUIRED,Executable project source code,4479,0.0043,PASS
+scripts/train_visdrone.py,A-REQUIRED,Executable project source code,2104,0.002,PASS
+scripts/visualize_dataset.py,A-REQUIRED,Executable project source code,5422,0.0052,PASS
+scripts/webcam_demo.py,A-REQUIRED,Executable project source code,6837,0.0065,PASS
+tests/test_evaluator_audit.py,B-USEFUL,Evaluator unit audit tests,5670,0.0054,PASS
+weights/best.pt,A-REQUIRED,Model checkpoint (baseline or fine-tuned),6488682,6.1881,PASS
+weights/last.pt,B-USEFUL,Final epoch-60 checkpoint for reproducibility,6488682,6.1881,PASS
+weights/yolov8n.pt,A-REQUIRED,Model checkpoint (baseline or fine-tuned),6549796,6.2464,PASS

@@ -1,0 +1,33 @@
+# RECONSTRUCTED TRAINING CONFIGURATION
+# NOTE: This file is reconstructed from the verified 60-epoch Kaggle training log
+# (results/training/training_results.csv) and documented run settings.
+# It is NOT the original Ultralytics args.yaml generated during Kaggle training.
+
+model: yolov8n.pt
+epochs: 60
+batch: 8
+imgsz: 640
+optimizer: AdamW
+lr0: 0.001
+patience: 15
+seed: 42
+device: 0
+workers: 2
+max_det: 1000
+
+# Verified VisDrone2019-DET split sizes (test-dev strictly excluded from training)
+dataset_splits:
+  train: 6471
+  val: 548
+  test_dev_eval_only: 1610
+
+# Recorded training environment (Kaggle)
+environment:
+  gpu: Tesla T4
+  python: "3.13.16"
+  pytorch: "2.11.0+cu130"
+  ultralytics: "8.4.249"
+  total_training_time_s: 5039.31
+  best_epoch_by_mAP50_95: 59
+  best_val_mAP50: 0.32203
+  best_val_mAP50_95: 0.18030

@@ -1,0 +1,19 @@
+# Auto-generated portable VisDrone2019-DET configuration
+# NOTE: test-dev is strictly for final evaluation and must NEVER be used for training.
+
+path: C:/Users/amoiz/Desktop/Computer Vision/datasets/VisDrone
+train: train/images
+val: val/images
+test: test-dev/images
+
+names:
+  0: pedestrian
+  1: people
+  2: bicycle
+  3: car
+  4: van
+  5: truck
+  6: tricycle
+  7: awning-tricycle
+  8: bus
+  9: motor

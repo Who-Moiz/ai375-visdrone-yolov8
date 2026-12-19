@@ -1,0 +1,2 @@
+model_type,num_images,precision_025_micro,recall_025_micro,mAP50,mAP50_95,e2e_ms_mean,e2e_fps
+coco,1610,0.6571,0.0693,0.0531,0.0277,70.83,14.12

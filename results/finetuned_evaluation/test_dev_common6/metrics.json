@@ -1,0 +1,39 @@
+{
+  "model_type": "visdrone",
+  "weights": "/kaggle/working/visdrone_experiment/training/yolov8n_visdrone/weights/best.pt",
+  "split": "VisDrone2019-DET-test-dev",
+  "num_images": 1610,
+  "imgsz": 640,
+  "conf_for_pr": 0.25,
+  "conf_for_map": 0.001,
+  "nms_iou": 0.7,
+  "max_det": 1000,
+  "total_gt_boxes_common6": 68202,
+  "total_ignore_regions": 2445,
+  "predictions_ignored_by_ignore_regions": 18938,
+  "precision_025_micro": 0.6365,
+  "recall_025_micro": 0.3871,
+  "mAP50": 0.31,
+  "mAP50_95": 0.1759,
+  "model_class_names": {
+    "0": "pedestrian",
+    "1": "people",
+    "2": "bicycle",
+    "3": "car",
+    "4": "van",
+    "5": "truck",
+    "6": "tricycle",
+    "7": "awning-tricycle",
+    "8": "bus",
+    "9": "motor"
+  },
+  "common6_mapping": {
+    "0": "Person",
+    "1": "Person",
+    "2": "Bicycle",
+    "3": "Car",
+    "5": "Truck",
+    "8": "Bus",
+    "9": "Motorcycle"
+  }
+}

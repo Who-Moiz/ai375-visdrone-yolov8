@@ -1,0 +1,16 @@
+# Core ML / Computer Vision dependencies for AI 375 Assignment 2
+# Note: Install PyTorch from the official index matching your hardware:
+#   Laptop (CPU-only):
+#     pip install torch torchvision --index-url https://download.pytorch.org/whl/cpu
+#   University PC (RTX 3070 CUDA):
+#     pip install torch torchvision --index-url https://download.pytorch.org/whl/cu124
+
+torch>=2.1.0
+torchvision>=0.16.0
+ultralytics>=8.3.0
+opencv-python>=4.8.0
+numpy>=1.24.0,<2.4.0
+pandas>=2.0.0
+matplotlib>=3.7.0
+pyyaml>=6.0
+tqdm>=4.65.0

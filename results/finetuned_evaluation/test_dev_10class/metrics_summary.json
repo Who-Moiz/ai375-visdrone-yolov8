@@ -1,0 +1,27 @@
+{
+  "evaluation_type": "full_10class_visdrone",
+  "framework": "Ultralytics YOLOv8 (model.val)",
+  "model_weights": "weights/best.pt",
+  "architecture": "YOLOv8n",
+  "dataset": "VisDrone2019-DET",
+  "split": "test-dev",
+  "imgsz": 640,
+  "images": 1610,
+  "instances": 75102,
+  "metrics_ultralytics": {
+    "precision": 0.3906622403443575,
+    "recall": 0.29340117426584256,
+    "mAP50": 0.2658723144198858,
+    "mAP50_95": 0.14728580644288486
+  },
+  "metrics_faster_coco_eval": {
+    "AP50": 0.264,
+    "note": "Separate faster-coco-eval reported AP50 recorded during Kaggle test-dev evaluation; kept distinct from Ultralytics mAP50 (0.26587)."
+  },
+  "speed_ms_per_image_tesla_t4": {
+    "preprocess_ms": 0.527907644573,
+    "inference_ms": 4.196809265217978,
+    "postprocess_ms": 1.492265300623432
+  },
+  "note": "Distinct from the custom Common-6 baseline-vs-fine-tuned evaluation (results/finetuned_evaluation/test_dev_common6/). Speed measured on Tesla T4 GPU."
+}
