@@ -1,6 +1,7 @@
 # AI 375 – Small Object Detection Using YOLOv8: Baseline vs Fine-Tuned Model
 
 **Repository:** https://github.com/Who-Moiz/ai375-visdrone-yolov8  
+**Demo Videos (Google Drive):** https://drive.google.com/drive/folders/1plPAhGjhY5F2dAZx9Cty4fXOq4KWa0oA?usp=sharing  
 **Course:** AI 375 – Computer Vision (Assignment 2)  
 **Dataset:** VisDrone2019-DET  
 
@@ -114,8 +115,12 @@ Fine-tuning dramatically improves small-object recall (`0.0693` → `0.3871`), `
 - `results/finetuned_evaluation/test_dev_10class/`: Confusion matrices, P/R/PR/F1 curves (SVG), and validation batch previews.
 
 ## 12. Training Curves
-Generated directly from the real 60-epoch training log (`results/training/training_results.csv`):
-- `results/training/training_curves.png` (box, classification, and DFL train/val losses + validation precision, recall, `mAP@0.5`, and `mAP@0.5:0.95`).
+Generated directly from the real 60-epoch training log (`results/training/training_results.csv`, all 6 loss columns present with `0` nulls):
+- `results/training/train_vs_val_loss_curves.png` (dedicated Training vs Validation Loss figure: box, classification, and DFL losses with minimum-validation epoch markers).
+- `results/training/training_curves.png` (combined train/val losses + validation precision, recall, `mAP@0.5`, and `mAP@0.5:0.95`).
+
+### Controlled Fair Speed Benchmark (Pending Kaggle Execution)
+Because the local laptop is CPU-only, a reproducible CUDA-synchronized speed benchmark script is provided at `scripts/benchmark_t4_fair.py` (with instructions in `results/speed_benchmark_t4/README.md`) to compare `weights/yolov8n.pt` and `weights/best.pt` on the same **Tesla T4** GPU and held-out `test-dev` images (`imgsz=640`, `batch=1`).
 
 ## 13. Repository Structure
 ```text
@@ -184,12 +189,16 @@ python scripts/generate_comparison_charts.py
 ```
 
 ## 17. Demo Instructions
-- **Supplementary test-image demo (included):** `demo/VisDrone_20s_Demo.mp4` (`63.30 MiB`, 1280×720, 15 FPS, 300 frames, 20.00 s) is a **supplementary test-image inference demonstration** — it is **NOT** a live webcam recording.
-- **Genuine live webcam demo (PENDING):** Run on a laptop with a webcam:
-  ```powershell
-  python scripts/webcam_demo.py
-  ```
-  Press **`r`** to record an 18-second continuous clip with bounding boxes, class labels, confidence scores, and live FPS overlay to `demo/VisDrone_Live_Demo.mp4` (or **`q`** to quit).
+- **Supplementary offline test-image demo (included):** `demo/VisDrone_20s_Demo.mp4` (`63.30 MiB`, 1280×720, 15 FPS, 300 frames, 20.00 s) is a **supplementary test-image inference demonstration** — it is **NOT** a live webcam recording.
+- **Genuine live camera demo (external USB camera, index `1`):**
+  - Connect the external USB camera (index `1`; built-in laptop webcam is index `0`) in good daylight lighting.
+  - Run with Python 3.10:
+    ```powershell
+    py -3.10 scripts\webcam_demo.py
+    ```
+  - Press **`r`** to record an 18-second clip (auto-named `demo/VisDrone_Live_Demo_Take1.mp4`, `Take2`, … so earlier takes are never overwritten), or **`q`** to quit.
+  - Displays bounding boxes, class labels, confidence scores, live FPS, and elapsed/remaining recording time.
+  - Google Drive demo folder: https://drive.google.com/drive/folders/1plPAhGjhY5F2dAZx9Cty4fXOq4KWa0oA?usp=sharing
 
 ## 18. Limitations
 1. **Aerial-to-Webcam Domain Shift:** `best.pt` was trained exclusively on overhead VisDrone drone imagery; ground-level webcam footage may yield weak or missed detections.

@@ -1,6 +1,7 @@
 AI 375 - Computer Vision Assignment 2
 Small Object Detection Using YOLOv8: Baseline vs Fine-Tuned Model (VisDrone2019-DET)
 GitHub Repository: https://github.com/Who-Moiz/ai375-visdrone-yolov8
+Demo Folder (Drive): https://drive.google.com/drive/folders/1plPAhGjhY5F2dAZx9Cty4fXOq4KWa0oA?usp=sharing
 ====================================================================================
 
 1. OBJECTIVE
@@ -77,8 +78,18 @@ Install dependencies:
   pip install torch torchvision --index-url https://download.pytorch.org/whl/cpu
   pip install -r requirements.txt
 
-Run webcam demo (press 'r' to record 18s to demo/VisDrone_Live_Demo.mp4, 'q' to quit):
-  python scripts/webcam_demo.py
+Run live external USB camera demo (camera index 1, good daylight lighting; never overwrites earlier takes):
+  py -3.10 scripts\webcam_demo.py
+  (Press 'r' to record 18s to demo/VisDrone_Live_Demo_TakeN.mp4, 'q' to quit.)
+
+Supplementary offline test-image demo (NOT a live webcam recording):
+  demo/VisDrone_20s_Demo.mp4 (1280x720, 15 FPS, 300 frames, 20.00 s)
+
+Generate training vs validation loss curves from training_results.csv:
+  py -3.10 scripts\plot_train_val_loss.py
+
+Controlled Tesla T4 speed benchmark (run on Kaggle GPU):
+  python scripts/benchmark_t4_fair.py --images-dir /kaggle/input/<visdrone>/test-dev/images --device 0
 
 Run Common-6 evaluator:
   python scripts/evaluate_common6.py --model-type visdrone --weights weights/best.pt --output-dir results/finetuned_evaluation/test_dev_common6
