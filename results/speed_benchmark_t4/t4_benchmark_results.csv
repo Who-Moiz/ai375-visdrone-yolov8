@@ -1,0 +1,3 @@
+model,weights,mean_latency_ms,median_latency_ms,fps,run1_mean_ms,run2_mean_ms,run3_mean_ms,notes
+baseline,weights/yolov8n.pt,48.05794302833315,40.4812674999846,20.80821477129052,105.78834433,19.259041425,19.12644333,"Run 1 outlier (105.79 ms); retained in mean and median"
+finetuned,weights/best.pt,18.31101849000002,17.794078333328873,54.6119267230339,18.13753991,18.34462931,18.45088625,"Stable across all 3 runs"

@@ -1,0 +1,46 @@
+{
+  "benchmark_name": "Kaggle Tesla T4 Controlled Speed Benchmark",
+  "source": "Measured on Kaggle NVIDIA Tesla T4 GPU",
+  "environment": {
+    "gpu": "NVIDIA Tesla T4",
+    "pytorch": "2.11.0+cu130",
+    "ultralytics": "8.4.249",
+    "precision": "FP32"
+  },
+  "configuration": {
+    "num_images": 200,
+    "imgsz": 640,
+    "batch_size": 1,
+    "warmup_images": 20,
+    "repetitions": 3
+  },
+  "baseline": {
+    "weights": "weights/yolov8n.pt",
+    "mean_latency_ms": 48.05794302833315,
+    "median_latency_ms": 40.4812674999846,
+    "fps": 20.80821477129052,
+    "run_mean_latencies_ms": [
+      105.78834433,
+      19.259041425,
+      19.12644333
+    ],
+    "outlier_note": "Run 1 (105.78834433 ms) was a substantial outlier compared to Runs 2 and 3 (19.259041425 ms and 19.12644333 ms). Both mean and median are reported; Run 1 is NOT removed."
+  },
+  "finetuned": {
+    "weights": "weights/best.pt",
+    "mean_latency_ms": 18.31101849000002,
+    "median_latency_ms": 17.794078333328873,
+    "fps": 54.6119267230339,
+    "run_mean_latencies_ms": [
+      18.13753991,
+      18.34462931,
+      18.45088625
+    ]
+  },
+  "comparison": {
+    "fps_ratio_finetuned_over_baseline": 2.624536863520594,
+    "fps_ratio_display": "2.62x",
+    "mean_latency_reduction_pct": 61.898039660880554,
+    "interpretation_note": "Observed 2.62x FPS difference and approximately 61.9% lower mean latency are driven primarily by the baseline Run 1 outlier (105.79 ms). Runs 2 and 3 of the baseline (19.26 ms and 19.13 ms) are close to the fine-tuned model (18.14-18.45 ms). Fine-tuning does NOT inherently make YOLOv8n faster."
+  }
+}

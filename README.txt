@@ -66,7 +66,14 @@ Fine-Tuned Full 10-Class Evaluation (test-dev, 1,610 images / 75,102 instances):
   mAP50-95:          0.14729
   (Recorded in results/finetuned_evaluation/test_dev_10class/metrics_summary.json)
 
-Speed (NOT directly comparable across hardware):
+Controlled Fair Speed Benchmark (Kaggle Tesla T4, PyTorch 2.11.0+cu130, Ultralytics 8.4.249, FP32, 200 images, imgsz=640, batch=1, 20 warmup, 3 reps):
+  - Baseline (yolov8n.pt):   mean=48.0579 ms | median=40.4813 ms | FPS=20.81 | runs=[105.7883, 19.2590, 19.1264] ms
+  - Fine-tuned (best.pt):    mean=18.3110 ms | median=17.7941 ms | FPS=54.61 | runs=[18.1375, 18.3446, 18.4509] ms
+  - Note: Baseline Run 1 (105.79 ms) was an outlier and is retained honestly in both mean and median.
+  - Observed 2.62x FPS difference and ~61.9% lower mean latency are driven primarily by the Run 1 outlier; Runs 2-3 are similar. Fine-tuning does NOT inherently make YOLOv8n faster.
+  - Files: results/speed_benchmark_t4/t4_benchmark_results.{json,csv}, t4_benchmark_comparison.png
+
+Historical Evaluation Timings (NOT directly comparable across hardware):
   - Baseline (Laptop CPU):       70.83 +/- 12.26 ms (14.12 FPS end-to-end)
   - Fine-tuned Common-6 (T4):    13.14 +/- 8.56 ms  (76.08 FPS end-to-end)
   - Fine-tuned 10-class (T4):    preprocess 0.53 ms | inference 4.20 ms | postprocess 1.49 ms

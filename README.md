@@ -101,7 +101,21 @@ Stored in `results/finetuned_evaluation/test_dev_10class/metrics_summary.json` *
 - **Ultralytics mAP@0.5:** `0.26587` *(separate `faster-coco-eval` reported AP50: `0.264`)*
 - **mAP@0.5:0.95:** `0.14729`
 
-### D. Inference Speed (Different Hardware — Not Directly Comparable)
+### D. Inference Speed
+
+#### 1. Controlled Fair Benchmark on Kaggle Tesla T4 (Same Hardware)
+Measured on **NVIDIA Tesla T4** (`PyTorch 2.11.0+cu130`, `Ultralytics 8.4.249`, `FP32`, `200` images, `imgsz=640`, `batch=1`, `20` warmup images, `3` repetitions; full files in `results/speed_benchmark_t4/`):
+
+| Model | Mean Latency (ms) | Median Latency (ms) | FPS (from Mean) | Run 1 / Run 2 / Run 3 (ms) |
+|---|---:|---:|---:|---|
+| Baseline (`yolov8n.pt`) | `48.06` | `40.48` | `20.81` | `105.79` / `19.26` / `19.13` |
+| Fine-tuned (`best.pt`) | `18.31` | `17.79` | `54.61` | `18.14` / `18.34` / `18.45` |
+
+- **Outlier Note:** Baseline Run 1 (`105.79 ms`) was an outlier compared to Runs 2 and 3 (`19.26 ms`, `19.13 ms`). Run 1 is retained (not removed), and both mean and median are reported.
+- **Comparison:** Across all 3 runs, the fine-tuned model shows a **`2.62×`** FPS difference (`54.61` vs `20.81`) and approximately **`61.9%`** lower mean latency (`18.31` vs `48.06 ms`). This difference is driven primarily by the Baseline Run 1 outlier — Runs 2–3 are very similar across both models, and **fine-tuning does not inherently make YOLOv8n faster**.
+- Chart: `results/speed_benchmark_t4/t4_benchmark_comparison.png`.
+
+#### 2. Historical Evaluation Timings (Different Hardware — Not Directly Comparable)
 - **Baseline (Laptop CPU `i7-10610U`):** End-to-end `70.83 ± 12.26 ms` (`14.12 FPS`).
 - **Fine-tuned Common-6 (Kaggle `Tesla T4`):** End-to-end `13.14 ± 8.56 ms` (`76.08 FPS`).
 - **Fine-tuned 10-class (Kaggle `Tesla T4`):** Preprocess `0.53 ms`, Inference `4.20 ms`, Postprocess `1.49 ms`.
@@ -119,8 +133,8 @@ Generated directly from the real 60-epoch training log (`results/training/traini
 - `results/training/train_vs_val_loss_curves.png` (dedicated Training vs Validation Loss figure: box, classification, and DFL losses with minimum-validation epoch markers).
 - `results/training/training_curves.png` (combined train/val losses + validation precision, recall, `mAP@0.5`, and `mAP@0.5:0.95`).
 
-### Controlled Fair Speed Benchmark (Pending Kaggle Execution)
-Because the local laptop is CPU-only, a reproducible CUDA-synchronized speed benchmark script is provided at `scripts/benchmark_t4_fair.py` (with instructions in `results/speed_benchmark_t4/README.md`) to compare `weights/yolov8n.pt` and `weights/best.pt` on the same **Tesla T4** GPU and held-out `test-dev` images (`imgsz=640`, `batch=1`).
+### Controlled Fair Speed Benchmark (Completed on Kaggle Tesla T4)
+Verified results from `results/speed_benchmark_t4/t4_benchmark_results.json`, `.csv`, and `t4_benchmark_comparison.png` are summarized in Section 9D above (`scripts/benchmark_t4_fair.py`).
 
 ## 13. Repository Structure
 ```text
